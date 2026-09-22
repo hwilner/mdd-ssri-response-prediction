@@ -2,6 +2,18 @@
 
 **Series note:** This is **Paper 3 of 3** in the MDD subtyping series. **It builds on Paper 1** (`mdd-subtyping-replication-framework`) *and* **Paper 2** (`mdd-connectivity-subtypes`): it reuses Paper 1's harmonized data and validation framework, and tests whether Paper 2's subtype membership predicts SSRI treatment response.
 
+## Concept figure
+
+The pipeline in one picture — Paper 1's harmonized scans and Paper 2's subtype labels / deviation scores feed prediction models that are judged only on hospitals they never saw, yielding calibrated probabilities of SSRI response (standalone version: [figures/concept_figure.md](figures/concept_figure.md)):
+
+```mermaid
+flowchart LR
+    A["Pre-treatment resting-state fMRI<br/>harmonized (Paper 1)"] --> C["Prediction models<br/>subtype-aware vs subtype-agnostic"]
+    B["Subtype labels + deviation scores<br/>(Paper 2)"] --> C
+    C --> V{"Leave-one-site-out<br/>evaluation"}
+    V --> R["Calibrated probability of<br/>SSRI response"]
+```
+
 ## Background
 
 Major depressive disorder (MDD) is treated by trial and error. Selective serotonin reuptake inhibitors (SSRIs) are the dominant first-line pharmacotherapy, yet only a minority of patients achieve remission on the first prescribed agent, and identifying the right medication can take months of sequential trials. A pre-treatment predictor of SSRI response — even a modest one — would have immediate clinical value. Resting-state functional MRI (R-fMRI) is an attractive candidate substrate: meta-analyses establish that MDD involves distributed connectivity dysfunction in default mode, frontoparietal, and limbic networks [2], and meta-analyses of treatment studies suggest that baseline connectivity and task-evoked activation carry prognostic signal for pharmacological and psychological therapies [10].
