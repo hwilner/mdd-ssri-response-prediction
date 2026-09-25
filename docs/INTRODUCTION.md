@@ -6,13 +6,9 @@
 
 The pipeline in one picture — Paper 1's harmonized scans and Paper 2's subtype labels / deviation scores feed prediction models that are judged only on hospitals they never saw, yielding calibrated probabilities of SSRI response (standalone version: [figures/concept_figure.md](figures/concept_figure.md)):
 
-```mermaid
-flowchart LR
-    A["Pre-treatment resting-state fMRI<br/>harmonized (Paper 1)"] --> C["Prediction models<br/>subtype-aware vs subtype-agnostic"]
-    B["Subtype labels + deviation scores<br/>(Paper 2)"] --> C
-    C --> V{"Leave-one-site-out<br/>evaluation"}
-    V --> R["Calibrated probability of<br/>SSRI response"]
-```
+![Concept figure: subtype labels feed a prediction model judged only on hospitals it never saw, yielding calibrated response probabilities](figures/01-concept-schematic.png)
+
+*Figure 1: Subtype labels feed a prediction model judged only on hospitals it never saw, yielding calibrated response probabilities. (Editable Mermaid source: [figures/concept_figure.md](figures/concept_figure.md).)*
 
 ## Background
 
