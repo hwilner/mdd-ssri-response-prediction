@@ -4,7 +4,7 @@ For **new contributors**: what is built, what is planned, which decisions remain
 
 ## Done
 
-- Repository scaffolding: `src/` subtype-assignment and interaction-model utilities, `tests/` synthetic tests, docs structure.
+- Repository scaffolding: docs structure ([INTRODUCTION.md](INTRODUCTION.md), [EXTENDED_INTRODUCTION.md](EXTENDED_INTRODUCTION.md), this file, [RESULTS.md](RESULTS.md)) and the concept figure (`figures/`). Code scaffolding (`src/` subtype-assignment and interaction-model utilities, `tests/` synthetic tests) is **planned** — it begins with issue #10; no code is committed yet.
 - [docs/INTRODUCTION.md](INTRODUCTION.md): verified research plan, questions, and reference list.
 - Open issues defining the work plan: **#4** Define and QC SSRI treatment-outcome subset; **#5** Subtype-membership association with SSRI response; **#1** Predictive models of SSRI response; **#3** Leave-one-site-out generalization benchmark; **#2** Results writeup and code release.
 - Inherited from Paper 1 (`mdd-subtyping-replication-framework`): ComBat harmonization pipeline, LOSO replication framework with three replication metrics, registry of eight published MDD findings, staging scripts (`make benchmark`) with a green synthetic demo. Inherited from Paper 2 (`mdd-connectivity-subtypes`, when complete): subtype assignment models and normative-deviation maps. This repo implements **no** new harmonization and **no** new subtype discovery; both are consumed as fixed inputs.
@@ -82,4 +82,4 @@ Concrete rules:
 
 ## References
 
-All references are reused from the verified list in [INTRODUCTION.md](INTRODUCTION.md): Yan et al. 2019 (doi:10.1073/pnas.1900390116); Kaiser et al. 2015 (doi:10.1001/jamapsychiatry.2015.0071); Drysdale et al. 2017 (doi:10.1038/nm.4246); Dinga et al. 2019 (doi:10.1016/j.nicl.2019.101796); Varoquaux 2018 (doi:10.1016/j.neuroimage.2017.06.061); Fortin et al. 2018 (doi:10.1016/j.neuroimage.2017.11.024); Marquand et al. 2016 (doi:10.1016/j.biopsych.2015.12.023); Chen et al. 2022 (doi:10.1093/psyrad/kkac005); Varol et al. 2017 (doi:10.1016/j.neuroimage.2016.02.041); Fu et al. 2013 (doi:10.1016/j.nbd.2012.05.008); Marquand et al. 2019 (doi:10.1038/s41380-019-0441-1).
+All references are reused from the verified list in [INTRODUCTION.md](INTRODUCTION.md): Yan et al. 2019 (doi:10.1073/pnas.1900390116); Kaiser et al. 2015 (doi:10.1001/jamapsychiatry.2015.0071); Drysdale et al. 2017 (doi:10.1038/nm.4246); Dinga et al. 2019 (doi:10.1016/j.neuroimage.2019.101796); Varoquaux 2018 (doi:10.1016/j.neuroimage.2017.06.061); Fortin et al. 2018 (doi:10.1016/j.neuroimage.2017.11.024); Marquand et al. 2016 (doi:10.1016/j.biopsych.2015.12.023); Chen et al. 2022 (doi:10.1093/psyrad/kkac005); Varol et al. 2017 (doi:10.1016/j.neuroimage.2016.02.041); Fu et al. 2013 (doi:10.1016/j.nbd.2012.05.008); Marquand et al. 2019 (doi:10.1038/s41380-019-0441-1).
