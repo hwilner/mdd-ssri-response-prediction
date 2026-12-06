@@ -1,6 +1,6 @@
 # Results — MDD SSRI Response Prediction (Paper 3)
 
-Paper-style results record. The repository is at **planning stage**: no real-data analysis has been run — work is blocked on the REST-meta-MDD Phase II DUA, the Paper 1 harmonized release, and Paper 2 subtype assignments (see the "Hard dependencies" note in [METHODS.md](METHODS.md)). Tables 2–7 and Figures 2–3 below are **pre-registered shells**: their structure, metrics, and captions are fixed in advance, each is linked to the issue that authorizes filling it, and they are empty by design until the corresponding analysis lands. Tables 1 and 8 are completed (repository status; validation record).
+Paper-style results record. The repository is at **planning stage**: no real-data analysis has been run — work is blocked on the REST-meta-MDD Phase II DUA, the Paper 1 harmonized release, and Paper 2 subtype assignments (see the "Hard dependencies" note in [METHODS.md](METHODS.md)). Tables 2–7 and Figures 2–3 below are **pre-registered shells**: their structure, metrics, and captions are fixed in advance, each is linked to the issue that authorizes filling it, and they are empty by design until the corresponding analysis lands. Tables 1 and 8 are completed (repository status; validation record). The software-verification record behind the repository checks is [docs/VERIFICATION.md](VERIFICATION.md).
 
 ## Completed results
 
@@ -74,7 +74,7 @@ Paper-style results record. The repository is at **planning stage**: no real-dat
 
 ## Validation record
 
-*Table 8: Validation and audit record (completed).*
+*Table 8: Validation and audit record (completed). The full execution narrative is [docs/VERIFICATION.md](VERIFICATION.md).*
 
 | Date | Check | Result |
 |---|---|---|
