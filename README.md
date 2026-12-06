@@ -4,9 +4,9 @@
 
 Major depressive disorder is treated by trial and error: SSRIs are the dominant first-line pharmacotherapy, yet only a minority of patients remit on the first prescribed agent. This repository plans and tracks **Paper 3 of 3** of the MDD subtyping series — the first cross-site-benchmarked test of whether resting-state connectivity subtypes carry prognostic signal for SSRI response. It consumes Paper 1's harmonized data and LOSO replication framework (`mdd-subtyping-replication-framework`) and Paper 2's subtype assignments and normative-deviation maps (`mdd-connectivity-subtypes`) as **fixed inputs**, and asks four pre-registered questions: does subtype membership predict response beyond baseline severity; is there subtype-specific prognostic signal; do subtype-aware predictors generalize across held-out sites; and do continuous deviation scores beat discrete labels. Full background, references, and the verified research plan: [docs/INTRODUCTION.md](docs/INTRODUCTION.md).
 
-![Concept figure: subtype labels feed a prediction model judged only on hospitals it never saw, yielding calibrated response probabilities](docs/figures/01-concept-schematic.png)
+![Concept figure: Paper 1 harmonized scans and Paper 2 subtype labels / deviation scores feed subtype-aware and subtype-agnostic models judged only on held-out sites, yielding calibrated response probabilities.](docs/figures/01-concept-schematic.svg)
 
-*Figure 1: Subtype labels feed a prediction model judged only on hospitals it never saw, yielding calibrated response probabilities. (Editable Mermaid source: [docs/figures/concept_figure.md](docs/figures/concept_figure.md).)*
+*Figure 1: Paper 1 harmonized scans and Paper 2 subtype labels / deviation scores feed subtype-aware and subtype-agnostic models judged only on held-out sites, yielding calibrated response probabilities. (Source and editable Mermaid: [docs/figures/concept_figure.md](docs/figures/concept_figure.md).)*
 
 ## Extended introduction
 
@@ -26,7 +26,7 @@ Full protocol in [docs/METHODS.md](docs/METHODS.md); the pre-registered decision
 
 The repository is at **planning stage** — no real-data analysis has been run, so results are recorded as pre-registered captioned shells in [docs/RESULTS.md](docs/RESULTS.md) (Tables 2–7, Figures 2–3), each linked to the issue that authorizes filling it, plus completed status/validation tables.
 
-*Table 1: Repository status (2026-11-15).*
+**Repository status (2026-11-15).**
 
 | Item | Status |
 |---|---|
@@ -69,11 +69,22 @@ This is **Paper 3** of the MDD subtyping series (3 papers). **It builds on Paper
 | Path | Contents |
 |---|---|
 | `docs/` | Research introduction, extended introduction, methods/decisions/hygiene, results record (`docs/RESULTS.md`), concept figure (`docs/figures/`) |
+| `tools/` | Repository checks: the concept-figure renderer, the documentation consistency checker, and the mutation harness that proves those checks can fail |
 | `src/`, `tests/` | **Planned** — subtype-assignment and interaction-model utilities with synthetic tests (issue #10 onward); not yet committed |
 
 ## Use and validation
 
-No code is committed yet, so there is nothing to execute. When `src/` and `tests/` land (issue #10), the validation command will be:
+No analysis code is committed yet, so there is nothing scientific to execute. What the repository does carry are the checks that keep its documents honest, and they run today:
+
+```bash
+python tools/check_docs_consistency.py
+python tools/render_concept_figure.py --check
+python tools/check_guards.py
+```
+
+`tools/check_docs_consistency.py` recomputes the worked examples of the extended introduction from their own tables, checks that the concept figure shows every stage the pre-registered Figure 1 caption names, and verifies the issue map against the documents. `tools/check_guards.py` breaks the tree one thing at a time and confirms that each of those checks notices, so a check that cannot fail cannot pass unnoticed.
+
+When `src/` and `tests/` land (issue #10), the validation command for the analysis code will be:
 
 ```bash
 python -m pytest -q
@@ -91,3 +102,4 @@ depression, REST-meta-MDD, EMBARC, SSRI, treatment response, precision psychiatr
 - [Extended introduction (no background assumed)](docs/EXTENDED_INTRODUCTION.md)
 - [Methods: status, decisions, and hygiene rules](docs/METHODS.md)
 - [Results record (pre-registered shells + validation)](docs/RESULTS.md)
+- [Software verification record](docs/VERIFICATION.md)
