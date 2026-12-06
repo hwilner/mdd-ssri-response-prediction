@@ -10,4 +10,29 @@ flowchart LR
     V --> R["Calibrated probability of<br/>SSRI response"]
 ```
 
-*A rendered PNG concept figure was generated for this repository; because binary assets cannot be committed through the tooling used for this update, this file carries the faithful Mermaid source of the same diagram.*
+## Files
+
+| File | Role |
+|---|---|
+| `concept_figure.md` | This file: the Mermaid source, which GitHub renders directly. |
+| `01-concept-schematic.svg` | The drawing the documents embed, generated from the node and edge table in `tools/render_concept_figure.py`. |
+
+The drawing and the Mermaid source come from one table of nodes and edges, so the picture and the editable diagram cannot drift apart. Regenerate the drawing with:
+
+```bash
+python tools/render_concept_figure.py
+```
+
+and verify the tracked copy with:
+
+```bash
+python tools/render_concept_figure.py --check
+```
+
+A raster copy, for a submission that needs one, is produced from the drawing with LibreOffice's headless SVG-to-PNG filter:
+
+```bash
+soffice --headless --convert-to png --outdir . docs/figures/01-concept-schematic.svg
+```
+
+The stages the drawing shows are the ones the pre-registered Figure 1 caption in `docs/RESULTS.md` names, and that caption is the arbiter: `tools/check_docs_consistency.py` fails when the drawing and the caption disagree.

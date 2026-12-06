@@ -6,9 +6,9 @@
 
 The pipeline in one picture — Paper 1's harmonized scans and Paper 2's subtype labels / deviation scores feed prediction models that are judged only on hospitals they never saw, yielding calibrated probabilities of SSRI response (standalone version: [figures/concept_figure.md](figures/concept_figure.md)):
 
-![Concept figure: subtype labels feed a prediction model judged only on hospitals it never saw, yielding calibrated response probabilities](figures/01-concept-schematic.png)
+![Concept figure: Paper 1 harmonized scans and Paper 2 subtype labels / deviation scores feed subtype-aware and subtype-agnostic models judged only on held-out sites, yielding calibrated response probabilities.](figures/01-concept-schematic.svg)
 
-*Figure 1: Subtype labels feed a prediction model judged only on hospitals it never saw, yielding calibrated response probabilities. (Editable Mermaid source: [figures/concept_figure.md](figures/concept_figure.md).)*
+*Figure 1: Paper 1 harmonized scans and Paper 2 subtype labels / deviation scores feed subtype-aware and subtype-agnostic models judged only on held-out sites, yielding calibrated response probabilities. (Source and editable Mermaid: [figures/concept_figure.md](figures/concept_figure.md).)*
 
 ## Background
 

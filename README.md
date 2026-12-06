@@ -4,9 +4,9 @@
 
 Major depressive disorder is treated by trial and error: SSRIs are the dominant first-line pharmacotherapy, yet only a minority of patients remit on the first prescribed agent. This repository plans and tracks **Paper 3 of 3** of the MDD subtyping series — the first cross-site-benchmarked test of whether resting-state connectivity subtypes carry prognostic signal for SSRI response. It consumes Paper 1's harmonized data and LOSO replication framework (`mdd-subtyping-replication-framework`) and Paper 2's subtype assignments and normative-deviation maps (`mdd-connectivity-subtypes`) as **fixed inputs**, and asks four pre-registered questions: does subtype membership predict response beyond baseline severity; is there subtype-specific prognostic signal; do subtype-aware predictors generalize across held-out sites; and do continuous deviation scores beat discrete labels. Full background, references, and the verified research plan: [docs/INTRODUCTION.md](docs/INTRODUCTION.md).
 
-![Concept figure: subtype labels feed a prediction model judged only on hospitals it never saw, yielding calibrated response probabilities](docs/figures/01-concept-schematic.png)
+![Concept figure: Paper 1 harmonized scans and Paper 2 subtype labels / deviation scores feed subtype-aware and subtype-agnostic models judged only on held-out sites, yielding calibrated response probabilities.](docs/figures/01-concept-schematic.svg)
 
-*Figure 1: Subtype labels feed a prediction model judged only on hospitals it never saw, yielding calibrated response probabilities. (Editable Mermaid source: [docs/figures/concept_figure.md](docs/figures/concept_figure.md).)*
+*Figure 1: Paper 1 harmonized scans and Paper 2 subtype labels / deviation scores feed subtype-aware and subtype-agnostic models judged only on held-out sites, yielding calibrated response probabilities. (Source and editable Mermaid: [docs/figures/concept_figure.md](docs/figures/concept_figure.md).)*
 
 ## Extended introduction
 
