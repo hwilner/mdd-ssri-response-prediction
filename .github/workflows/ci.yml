@@ -1,0 +1,87 @@
+# Continuous integration for the MDD SSRI response prediction paper.
+
+# The repository is a plan: there is no analysis code yet, and the numbers
+# it publishes are pre-registered shells. What it does publish is a
+# concept figure and a set of claims about its own worked examples, and
+# before this workflow existed nothing ran the checks that keep those
+# claims true. The documentation guard, the figure renderer and the
+# mutation harness are what stop the documents from drifting apart
+# silently.
+
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  docs-checks:
+    name: Documentation checks (Python ${{ matrix.python-version }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.10", "3.11", "3.12"]
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Check the documentation against its own claims
+        # Fails when a worked example stops matching its own table, when
+        # the concept figure stops matching the caption that pre-registers
+        # it, when a document names a card or a path the tree does not
+        # have, or when two tables share a number.
+        run: python tools/check_docs_consistency.py --skip live-issues
+
+      - name: Check the tracked concept figure against its renderer
+        run: python tools/render_concept_figure.py --check
+
+  guard-mutations:
+    name: Prove that the checks can fail
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Break the tree one thing at a time and confirm every check notices
+        run: python tools/check_guards.py
+
+  live-issues:
+    name: Issue map against the live tracker
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Check that every issue the documentation names exists
+        # The check reports that it could not run rather than passing
+        # silently, and a check that was selected explicitly has to run.
+        run: python tools/check_docs_consistency.py --only live-issues
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
