@@ -32,6 +32,17 @@ python tools/check_guards.py
 
 **Outcome:** 15 mutations, 15 applied and 15 caught. A mutation that applies nothing is reported as a failure, so the harness cannot pass by breaking less than it claims to.
 
+
+## The runs
+
+Each row is one executed run of the commands above. The record cites runs of the code state at `main` `cea384b`; the commit that adds this section changes no code, so the runs it points at are the runs of the code as it stands.
+
+| Date | Run | Environment | Outcome |
+|---|---|---|---|
+| 2026-12-06 | Local run of the three commands in the working tree | Python 3.11.2, Linux 5.10.134-18.0.12.lifsea8.x86_64 | 16 of 16 checks passed; the tracked figure was byte-identical to a fresh rendering; 15 of 15 mutations applied and caught |
+| 2026-12-06 | Fresh clone of `main` at `cea384b` from origin, with the three commands run inside the clone | Python 3.11.2, Linux 5.10.134-18.0.12.lifsea8.x86_64 | 16 of 16 checks passed; the tracked figure was byte-identical to a fresh rendering; 15 of 15 mutations applied and caught |
+| 2026-12-06 | Continuous integration, run 47619863949 on `main` at `cea384b` | GitHub Actions; Python 3.10, 3.11 and 3.12 | 5 jobs green: the documentation checks and the figure check on three Python versions, the mutation harness, and the live issue map |
+
 ## What each check proves
 
 | Check | What it would otherwise let through |
