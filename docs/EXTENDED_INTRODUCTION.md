@@ -1,10 +1,10 @@
-# Extended Introduction — MDD SSRI Response Prediction (Paper 3)
+# Extended Introduction — MDD SSRI Response Prediction
 
-> **Series note:** This is **Paper 3 of 3** in the MDD subtyping series. It **builds on Paper 1** (`mdd-subtyping-replication-framework`) — the ComBat harmonization pipeline and the leave-one-site-out (LOSO) replication framework — **and on Paper 2** (`mdd-connectivity-subtypes`), which defines and validates the depression connectivity subtypes that this paper tests as predictors of treatment response.
+> **Dependencies:** this repository builds on `mdd-subtyping-replication-framework` — the ComBat harmonization pipeline and the leave-one-site-out (LOSO) replication framework — and on `mdd-connectivity-subtypes`, which defines and validates the depression connectivity subtypes that this study tests as predictors of treatment response.
 
 This document assumes **no background in neuroscience, medicine, or statistics**. Each technical idea is built from a tiny made-up example you can check by hand, then given intuition, then — only at the end — its formal name, used as shorthand for the procedure you just did. For the technical version, see [docs/INTRODUCTION.md](INTRODUCTION.md).
 
-**Concept figure.** Pre-treatment harmonized scans (Paper 1) plus subtype labels and deviation scores (Paper 2) feed prediction models, which are judged only on hospitals they never saw; output is calibrated probabilities of SSRI response (standalone version: [figures/concept_figure.md](figures/concept_figure.md)):
+**Concept figure.** Pre-treatment harmonized scans plus subtype labels and deviation scores feed prediction models, which are judged only on hospitals they never saw; output is calibrated probabilities of SSRI response (standalone version: [figures/concept_figure.md](figures/concept_figure.md)):
 
 ```mermaid
 flowchart LR
@@ -22,7 +22,7 @@ The consequences are measured in months. A standard medication trial runs six to
 
 Now imagine a doctor could say on day one: *"For people whose brains look like yours, drug A works noticeably more often than drug B."* Even a modest version of that — not a crystal ball, just better-than-coin-flip guidance — would shorten the trial-and-error loop for millions of people. That hypothetical tool is called a **predictive biomarker**: a measurement taken before treatment that predicts who will benefit from which treatment.
 
-This paper asks a precise, testable version of that dream: **do the brain-based subtypes of depression from Paper 2 carry information about who responds to SSRIs?**
+This paper asks a precise, testable version of that dream: **do the brain-based subtypes of depression from `mdd-connectivity-subtypes` carry information about who responds to SSRIs?**
 
 ## 2. Why might brain scans carry the answer?
 
@@ -68,17 +68,17 @@ Our model outputs a score (say, a probability-like number) for each patient. Her
 
 ## 6. Why subtype membership might predict response
 
-Here is the logic connecting this paper to the rest of the series. Paper 2 carves depression into connectivity-based subtypes — groups of patients whose brains deviate from healthy patterns in similar ways. If those subtypes index genuinely different biology, then a drug plausibly works differently across them: the same serotonin-targeting molecule is being dropped into differently wired systems. If that's true, **subtype membership should predict response** — a so-called *subtype-by-treatment interaction*. The concrete test is a table just like Section 3's, split by subtype: does subtype 1 respond at 70% while subtype 2 responds at 30%? If so, the label alone carries prognostic signal.
+Here is the logic connecting this study to its companion work. `mdd-connectivity-subtypes` carves depression into connectivity-based subtypes — groups of patients whose brains deviate from healthy patterns in similar ways. If those subtypes index genuinely different biology, then a drug plausibly works differently across them: the same serotonin-targeting molecule is being dropped into differently wired systems. If that's true, **subtype membership should predict response** — a so-called *subtype-by-treatment interaction*. The concrete test is a table just like Section 3's, split by subtype: does subtype 1 respond at 70% while subtype 2 responds at 30%? If so, the label alone carries prognostic signal.
 
-There's also a subtler possibility. Maybe the useful information isn't in the discrete label ("you are subtype 2") but in the continuous pattern underneath: Paper 2 also produces **normative-deviation scores** — per-person maps of how far each brain connection sits from the expected curve for someone of that age and sex [7][11]. Response might depend on *how* atypical you are, and where, in a graded way that a label flattens. We test both formulations, and comparing them is one of the paper's explicit research questions.
+There's also a subtler possibility. Maybe the useful information isn't in the discrete label ("you are subtype 2") but in the continuous pattern underneath: `mdd-connectivity-subtypes` also produces **normative-deviation scores** — per-person maps of how far each brain connection sits from the expected curve for someone of that age and sex [7][11]. Response might depend on *how* atypical you are, and where, in a graded way that a label flattens. We test both formulations, and comparing them is one of the paper's explicit research questions.
 
-There is a bonus scientific reason this test matters: it double-checks Paper 2. A clustering can look stable on paper and still be meaningless. If the subtypes are real biology, they should predict a real-world outcome measured in a completely different way (symptom change over weeks of treatment). If they are artifacts of scanner sites or sampling quirks, their apparent prognostic power should evaporate under honest testing. Prediction is the ultimate reality check.
+There is a bonus scientific reason this test matters: it double-checks the subtyping work. A clustering can look stable on paper and still be meaningless. If the subtypes are real biology, they should predict a real-world outcome measured in a completely different way (symptom change over weeks of treatment). If they are artifacts of scanner sites or sampling quirks, their apparent prognostic power should evaporate under honest testing. Prediction is the ultimate reality check.
 
 ## 7. The honesty test: leave-one-site-out, plus nesting
 
 Why do we insist on such elaborate validation? Because this field has been burned. The most famous subtyping result — Drysdale et al. (2017), four depression subtypes that appeared to predict response to brain stimulation — failed methodological replication when Dinga et al. (2019) re-tested it rigorously in an independent sample [3][4]. And Varoquaux (2018) showed mathematically why: at typical neuroimaging sample sizes, cross-validation error bars are so wide that impressive accuracies can be pure noise [5].
 
-Our defense, inherited from Paper 1, is **leave-one-site-out (LOSO)** validation, made stricter by **nesting**. Think back to Section 4's trap: any choices we make by looking at the data — which features, which model settings — count as "seeing" it. So the held-out hospital must stay locked away not only during model fitting but during *all* tuning: harmonization parameters are estimated on the training sites only [6], and every modeling choice is made inside the training set. Only then is the finished, frozen pipeline scored once on the hidden site. Picture an exam where the students never saw any past paper from *that school*: an inner loop practices on practice tests (the 24 training sites), and the outer exam is the hidden site.
+Our defense, inherited from `mdd-subtyping-replication-framework`, is **leave-one-site-out (LOSO)** validation, made stricter by **nesting**. Think back to Section 4's trap: any choices we make by looking at the data — which features, which model settings — count as "seeing" it. So the held-out hospital must stay locked away not only during model fitting but during *all* tuning: harmonization parameters are estimated on the training sites only [6], and every modeling choice is made inside the training set. Only then is the finished, frozen pipeline scored once on the hidden site. Picture an exam where the students never saw any past paper from *that school*: an inner loop practices on practice tests (the 24 training sites), and the outer exam is the hidden site.
 
 ```mermaid
 flowchart LR
@@ -93,20 +93,11 @@ flowchart LR
 
 ## 8. What "success" would mean — and what it wouldn't
 
-Let's be careful. The best realistic outcome of this study is not a clinical test you can order; it is a **rigorous answer** to whether resting-state connectivity, organized through Paper 2's subtypes, contains reproducible SSRI-response signal in the largest harmonized multi-site depression dataset available (REST-meta-MDD Phase II [1][8]). If yes, that establishes the evidence base for prospective biomarker trials. If no — and we have pre-committed to publishing null results with a power analysis, following Dinga et al. [4] — that tells the field exactly which effect sizes to stop chasing, which is nearly as valuable. A clean negative is a contribution; an overhyped positive is a setback.
+Let's be careful. The best realistic outcome of this study is not a clinical test you can order; it is a **rigorous answer** to whether resting-state connectivity, organized through the subtypes of `mdd-connectivity-subtypes`, contains reproducible SSRI-response signal in the largest harmonized multi-site depression dataset available (REST-meta-MDD Phase II [1][8]). If yes, that establishes the evidence base for prospective biomarker trials. If no — and we have pre-committed to publishing null results with a power analysis, following Dinga et al. [4] — that tells the field exactly which effect sizes to stop chasing, which is nearly as valuable. A clean negative is a contribution; an overhyped positive is a setback.
 
-## 9. Where this paper sits in the series
+## 9. Dependencies and status
 
-```mermaid
-flowchart LR
-    P1["Paper 1<br/>mdd-subtyping-replication-framework<br/>ComBat harmonization + LOSO benchmark<br/>+ registry of 8 published findings"]
-    P2["Paper 2<br/>mdd-connectivity-subtypes<br/>Cross-site-validated connectivity subtypes<br/>+ normative-deviation maps"]
-    P3["Paper 3 (this repo)<br/>mdd-ssri-response-prediction<br/>Do subtypes / deviation scores<br/>predict SSRI response?"]
-    P1 --> P2 --> P3
-    P1 -. "LOSO framework,<br/>harmonized features" .-> P3
-```
-
-**Honest dependency note:** everything real-data here awaits the REST-meta-MDD Phase II DUA (via the R-fMRI Maps Project) and the completion of Papers 1–2; until then the pipeline runs on synthetic data via Paper 1's staging scripts (`make benchmark`). The EMBARC cohort named in early planning is a secondary/validation option, also gated by a data-use agreement (NDA).
+**Honest dependency note:** everything real-data here awaits the REST-meta-MDD Phase II DUA (via the R-fMRI Maps Project) and the completion of the companion repositories (`mdd-subtyping-replication-framework`, `mdd-connectivity-subtypes`); until then the pipeline runs on synthetic data via the staging scripts of `mdd-subtyping-replication-framework` (`make benchmark`). The EMBARC cohort named in early planning is a secondary/validation option, also gated by a data-use agreement (NDA).
 
 ## References
 

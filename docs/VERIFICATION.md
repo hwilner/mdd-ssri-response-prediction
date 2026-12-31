@@ -1,6 +1,6 @@
 # Software verification record
 
-This file records **what was executed** in this repository and **what it does not cover**. It is a statement about the repository, not about depression: nothing below is a finding about major depressive disorder, about SSRI response, or about the subtypes of Paper 2.
+This file records **what was executed** in this repository and **what it does not cover**. It is a statement about the repository, not about depression: nothing below is a finding about major depressive disorder, about SSRI response, or about the subtypes of `mdd-connectivity-subtypes`.
 
 The study itself is unimplemented. No real-data analysis has been run, the REST-meta-MDD Phase II data are behind a data-use agreement, and the pre-registered tables in [docs/RESULTS.md](RESULTS.md) stay empty by design. What this record covers is the software the repository does ship: the concept figure and the checks that keep the documents honest.
 

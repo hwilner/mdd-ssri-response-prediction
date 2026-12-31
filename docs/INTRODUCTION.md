@@ -1,14 +1,14 @@
 # Introduction — MDD SSRI Response Prediction
 
-**Series note:** This is **Paper 3 of 3** in the MDD subtyping series. **It builds on Paper 1** (`mdd-subtyping-replication-framework`) *and* **Paper 2** (`mdd-connectivity-subtypes`): it reuses Paper 1's harmonized data and validation framework, and tests whether Paper 2's subtype membership predicts SSRI treatment response.
+**Dependencies:** this repository builds on `mdd-subtyping-replication-framework` and `mdd-connectivity-subtypes`: it reuses the harmonized data and validation framework of the former, and tests whether the subtype membership defined by the latter predicts SSRI treatment response.
 
 ## Concept figure
 
-The pipeline in one picture — Paper 1's harmonized scans and Paper 2's subtype labels / deviation scores feed prediction models that are judged only on hospitals they never saw, yielding calibrated probabilities of SSRI response (standalone version: [figures/concept_figure.md](figures/concept_figure.md)):
+The pipeline in one picture — harmonized scans and subtype labels / deviation scores feed prediction models that are judged only on hospitals they never saw, yielding calibrated probabilities of SSRI response (standalone version: [figures/concept_figure.md](figures/concept_figure.md)):
 
-![Concept figure: Paper 1 harmonized scans and Paper 2 subtype labels / deviation scores feed subtype-aware and subtype-agnostic models judged only on held-out sites, yielding calibrated response probabilities.](figures/01-concept-schematic.svg)
+![Concept figure: Harmonized scans and subtype labels / deviation scores feed subtype-aware and subtype-agnostic models judged only on held-out sites, yielding calibrated response probabilities.](figures/01-concept-schematic.svg)
 
-*Figure 1: Paper 1 harmonized scans and Paper 2 subtype labels / deviation scores feed subtype-aware and subtype-agnostic models judged only on held-out sites, yielding calibrated response probabilities. (Source and editable Mermaid: [figures/concept_figure.md](figures/concept_figure.md).)*
+*Figure 1: Harmonized scans and subtype labels / deviation scores feed subtype-aware and subtype-agnostic models judged only on held-out sites, yielding calibrated response probabilities. (Source and editable Mermaid: [figures/concept_figure.md](figures/concept_figure.md).)*
 
 ## Background
 
@@ -16,9 +16,9 @@ Major depressive disorder (MDD) is treated by trial and error. Selective seroton
 
 Yet prognostic neuroimaging in depression inherits the field's reproducibility problems. The most famous biotyping result — Drysdale et al. (2017), four connectivity-defined subtypes with differential treatment response [3] — failed methodological replication: Dinga et al. (2019) showed that neither the brain–symptom canonical correlations nor the cluster structure survived rigorous statistical testing in an independent sample [4]. More broadly, Varoquaux (2018) demonstrated that at neuroimaging sample sizes, cross-validation error bars are large enough that apparently strong predictive accuracies can be statistical mirages [5]. Any credible treatment-response claim must therefore be built on large samples, harmonization across acquisition sites [6], and validation that respects the multi-site structure of the data.
 
-This paper is the translational payoff of a three-paper series designed around those constraints. Paper 1 built a ComBat-harmonized REST-meta-MDD Phase II resource (~2,400 subjects, ~25 sites) [1][8] and a leave-one-site-out (LOSO) replication benchmark quantifying which connectivity findings generalize across sites. Paper 2 used that infrastructure to derive semi-supervised connectivity subtypes with HYDRA [9] and normative-model deviation subtypes [7][11], validated under the LOSO benchmark. The present paper asks the decisive external-validity question: do these subtypes predict who responds to SSRIs?
+This study is designed around those constraints. Earlier work built a ComBat-harmonized REST-meta-MDD Phase II resource (~2,400 subjects, ~25 sites) [1][8] and a leave-one-site-out (LOSO) replication benchmark quantifying which connectivity findings generalize across sites (`mdd-subtyping-replication-framework`). Later work used that infrastructure to derive semi-supervised connectivity subtypes with HYDRA [9] and normative-model deviation subtypes [7][11], validated under the LOSO benchmark (`mdd-connectivity-subtypes`). The present study asks the decisive external-validity question: do these subtypes predict who responds to SSRIs?
 
-The rationale is that subtype membership is a stronger validity test than clustering stability alone. If Paper 2's subtypes index real biological heterogeneity, they should stratify a meaningful clinical outcome; conversely, if they are artifacts of site or sampling variation, their prognostic signal should collapse under out-of-site evaluation. Normative modeling motivates a complementary prediction: individual deviation patterns — rather than discrete labels — may carry continuous prognostic signal, since patients can deviate from the normative reference in graded, partially overlapping ways [7][11]. Both formulations are tested.
+The rationale is that subtype membership is a stronger validity test than clustering stability alone. If the subtypes of `mdd-connectivity-subtypes` index real biological heterogeneity, they should stratify a meaningful clinical outcome; conversely, if they are artifacts of site or sampling variation, their prognostic signal should collapse under out-of-site evaluation. Normative modeling motivates a complementary prediction: individual deviation patterns — rather than discrete labels — may carry continuous prognostic signal, since patients can deviate from the normative reference in graded, partially overlapping ways [7][11]. Both formulations are tested.
 
 REST-meta-MDD Phase II provides the foundation: harmonized resting-state fMRI with phenotypes including longitudinal symptom trajectories for a treatment subset [1][8]. Phase I already showed that connectivity findings in MDD depend on clinical context — reduced DMN connectivity was specific to recurrent MDD and associated with medication usage [1] — underscoring that medication status and episode history must be modeled carefully in any treatment-response analysis.
 
@@ -28,9 +28,9 @@ Prior neuroimaging predictors of antidepressant response come overwhelmingly fro
 
 ## Research questions
 
-1. Does Paper 2 subtype membership predict SSRI response better than baseline symptom severity and demographic/clinical covariates alone?
+1. Does subtype membership (from `mdd-connectivity-subtypes`) predict SSRI response better than baseline symptom severity and demographic/clinical covariates alone?
 2. Can pre-treatment connectivity features predict response *within* subtypes, i.e., is there subtype-specific prognostic signal beyond the subtype label?
-3. Do subtype-aware predictive models generalize across sites under the Paper 1 leave-one-site-out benchmark?
+3. Do subtype-aware predictive models generalize across sites under the leave-one-site-out benchmark of `mdd-subtyping-replication-framework`?
 4. Do continuous normative-deviation scores outperform discrete subtype labels as prognostic features?
 
 ## Data
@@ -38,14 +38,14 @@ Prior neuroimaging predictors of antidepressant response come overwhelmingly fro
 | Dataset | Size | Content | Access |
 | --- | --- | --- | --- |
 | REST-meta-MDD Phase II (treatment subset) | Subset of ~2,400 subjects with longitudinal clinical outcomes | Harmonized FC matrices + HAMD trajectories / SSRI response indicators | DUA via R-fMRI Maps Project [8] |
-| Paper 2 subtype assignments and models | All MDD subjects | Subtype labels, assignment models, normative-deviation maps | Internal (Paper 2) |
+| Subtype assignments and models (`mdd-connectivity-subtypes`) | All MDD subjects | Subtype labels, assignment models, normative-deviation maps | Companion repository |
 
 ## Methods
 
 - Outcome definition: SSRI response (conventionally ≥50% HAMD reduction) and remission from Phase II longitudinal phenotypes; sensitivity analyses on continuous symptom change.
-- Subtype-stratified outcome analysis: response rates by Paper 2 subtype, with mixed-effects models accounting for site.
+- Subtype-stratified outcome analysis: response rates by subtype, with mixed-effects models accounting for site.
 - Predictive modeling: baseline harmonized connectivity + clinical features; subtype-aware models (subtype label, subtype-by-feature interactions, per-subtype models, and normative-deviation features [7][11]) benchmarked against subtype-agnostic baselines.
-- All training/tuning nested inside the Paper 1 leave-one-site-out framework; harmonization parameters estimated on training sites only to prevent leakage [6]; calibrated uncertainty estimates per Varoquaux [5].
+- All training/tuning nested inside the leave-one-site-out framework of `mdd-subtyping-replication-framework`; harmonization parameters estimated on training sites only to prevent leakage [6]; calibrated uncertainty estimates per Varoquaux [5].
 - Pre-registered null-reporting plan: negative results are reported with achieved power, following the corrective example of Dinga et al. [4].
 
 ## Expected contributions
@@ -58,7 +58,7 @@ Prior neuroimaging predictors of antidepressant response come overwhelmingly fro
 
 - SSRI response only; no other drug classes, psychotherapy, or neuromodulation outcomes.
 - Dependent on the availability and quality of longitudinal outcome fields in the Phase II phenotypes; if the treatment subset is too small, the paper pivots to a power-bounded negative result with simulation-based design recommendations.
-- No new subtype discovery (Paper 2) and no new harmonization methodology (Paper 1); this paper consumes both as fixed inputs.
+- No new subtype discovery and no new harmonization methodology; both are consumed as fixed inputs from `mdd-connectivity-subtypes` and `mdd-subtyping-replication-framework`, respectively.
 
 ## References
 

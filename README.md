@@ -1,23 +1,23 @@
-# MDD SSRI Response Prediction (Paper 3)
+# MDD SSRI Response Prediction
 
 ## Introduction
 
-Major depressive disorder is treated by trial and error: SSRIs are the dominant first-line pharmacotherapy, yet only a minority of patients remit on the first prescribed agent. This repository plans and tracks **Paper 3 of 3** of the MDD subtyping series — the first cross-site-benchmarked test of whether resting-state connectivity subtypes carry prognostic signal for SSRI response. It consumes Paper 1's harmonized data and LOSO replication framework (`mdd-subtyping-replication-framework`) and Paper 2's subtype assignments and normative-deviation maps (`mdd-connectivity-subtypes`) as **fixed inputs**, and asks four pre-registered questions: does subtype membership predict response beyond baseline severity; is there subtype-specific prognostic signal; do subtype-aware predictors generalize across held-out sites; and do continuous deviation scores beat discrete labels. Full background, references, and the verified research plan: [docs/INTRODUCTION.md](docs/INTRODUCTION.md).
+Major depressive disorder is treated by trial and error: SSRIs are the dominant first-line pharmacotherapy, yet only a minority of patients remit on the first prescribed agent. This repository plans and tracks the first cross-site-benchmarked test of whether resting-state connectivity subtypes carry prognostic signal for SSRI response. It consumes the harmonized data and LOSO replication framework of `mdd-subtyping-replication-framework` and the subtype assignments and normative-deviation maps of `mdd-connectivity-subtypes` as **fixed inputs**, and asks four pre-registered questions: does subtype membership predict response beyond baseline severity; is there subtype-specific prognostic signal; do subtype-aware predictors generalize across held-out sites; and do continuous deviation scores beat discrete labels. Full background, references, and the verified research plan: [docs/INTRODUCTION.md](docs/INTRODUCTION.md).
 
-![Concept figure: Paper 1 harmonized scans and Paper 2 subtype labels / deviation scores feed subtype-aware and subtype-agnostic models judged only on held-out sites, yielding calibrated response probabilities.](docs/figures/01-concept-schematic.svg)
+![Concept figure: Harmonized scans and subtype labels / deviation scores feed subtype-aware and subtype-agnostic models judged only on held-out sites, yielding calibrated response probabilities.](docs/figures/01-concept-schematic.svg)
 
-*Figure 1: Paper 1 harmonized scans and Paper 2 subtype labels / deviation scores feed subtype-aware and subtype-agnostic models judged only on held-out sites, yielding calibrated response probabilities. (Source and editable Mermaid: [docs/figures/concept_figure.md](docs/figures/concept_figure.md).)*
+*Figure 1: Harmonized scans and subtype labels / deviation scores feed subtype-aware and subtype-agnostic models judged only on held-out sites, yielding calibrated response probabilities. (Source and editable Mermaid: [docs/figures/concept_figure.md](docs/figures/concept_figure.md).)*
 
 ## Extended introduction
 
-[docs/EXTENDED_INTRODUCTION.md](docs/EXTENDED_INTRODUCTION.md) builds the full argument with no background assumed: the Drysdale et al. (2017) biotype claim and its failed replication (Dinga et al., 2019), Varoquaux's cross-validation error-bar argument, why harmonization and leave-one-site-out evaluation are preconditions for any credible treatment-response claim, and why this series is designed so that a clean null is a planned, publishable outcome. The primary dataset is the **REST-meta-MDD Phase II treatment subset** (harmonized FC + longitudinal HAMD trajectories; DUA via the R-fMRI Maps Project); EMBARC (NDA DUA) is a secondary/validation path, not the primary dataset.
+[docs/EXTENDED_INTRODUCTION.md](docs/EXTENDED_INTRODUCTION.md) builds the full argument with no background assumed: the Drysdale et al. (2017) biotype claim and its failed replication (Dinga et al., 2019), Varoquaux's cross-validation error-bar argument, why harmonization and leave-one-site-out evaluation are preconditions for any credible treatment-response claim, and why the study is designed so that a clean null is a planned, publishable outcome. The primary dataset is the **REST-meta-MDD Phase II treatment subset** (harmonized FC + longitudinal HAMD trajectories; DUA via the R-fMRI Maps Project); EMBARC (NDA DUA) is a secondary/validation path, not the primary dataset.
 
 ## Materials and methods
 
 Full protocol in [docs/METHODS.md](docs/METHODS.md); the pre-registered decisions in brief:
 
 - **D1 — association first, then prediction.** Subtype × response mixed-effects association (site random effect) is the gatekeeper; subtype-aware vs subtype-agnostic predictive models follow, and the head-to-head comparison is a headline result either way.
-- **D2 — nested LOSO.** Outer loop is Paper 1's leave-one-site-out framework; all tuning sits in an inner site-aware CV loop. Headline numbers are the distribution across held-out sites, reported with error bars per Varoquaux (2018).
+- **D2 — nested LOSO.** Outer loop is the leave-one-site-out framework of `mdd-subtyping-replication-framework`; all tuning sits in an inner site-aware CV loop. Headline numbers are the distribution across held-out sites, reported with error bars per Varoquaux (2018).
 - **D3 — harmonize-first primary analysis.** ComBat parameters, normative reference models, imputation, and scaling are fit on training sites only; a site-covariate model runs as a secondary analysis to quantify residual site effects, never to be adopted silently.
 - **D4 — outcome definition.** Primary: binary response (≥50% HAMD reduction); secondary: remission and continuous symptom-change sensitivity; medication status and episode history are mandatory covariates. If the treatment subset is too small, the pre-committed pivot is a power-bounded negative result with simulation-based design recommendations.
 - **Hygiene rules:** site-aware splitting only; participant-level splits (no pseudoreplication); leakage firewall on all fitted parameters; pre-registration before real-data modeling; explicit seeds (master `20250301`); pre-registered null reporting with achieved power.
@@ -32,7 +32,7 @@ The repository is at **planning stage** — no real-data analysis has been run, 
 |---|---|
 | Stage | Planning; no real-data analysis run |
 | Primary data | REST-meta-MDD Phase II treatment subset — DUA via R-fMRI Maps Project (pending); EMBARC (NDA DUA) secondary/validation path |
-| Hard dependencies | Paper 1 harmonized release; Paper 2 subtype assignments (both in progress in their own repos) |
+| Hard dependencies | Harmonized release of `mdd-subtyping-replication-framework`; subtype assignments of `mdd-connectivity-subtypes` |
 | Code | None committed; `src/` + `tests/` are planned deliverables beginning with issue #10 |
 | Issues | 19 open (#1–#19): 4 umbrellas (#1, #2, #3, #5) decomposed into atomic [XS]/[S] children with task-keys and Blocked-by notes |
 
@@ -40,9 +40,9 @@ The repository is at **planning stage** — no real-data analysis has been run, 
 
 | Issue | Task | Size | Depends on |
 |---|---|---|---|
-| #4 | Define and QC SSRI treatment-outcome subset | S | Paper 1 harmonized release (external DUA) |
-| #5 | Subtype-membership association with SSRI response (umbrella) | M | #4 + Paper 2 subtype assignments |
-| #8 | Association analysis plan and config | XS | #4 + Paper 2 |
+| #4 | Define and QC SSRI treatment-outcome subset | S | `mdd-subtyping-replication-framework` harmonized release (external DUA) |
+| #5 | Subtype-membership association with SSRI response (umbrella) | M | #4 + `mdd-connectivity-subtypes` subtype assignments |
+| #8 | Association analysis plan and config | XS | #4 + `mdd-connectivity-subtypes` |
 | #12 | Run adjusted subtype-response association models | S | #8 |
 | #17 | Association effect sizes and CI summary | XS | #12 |
 | #1 | Predictive models of SSRI response (umbrella) | L | #5 |
@@ -60,9 +60,6 @@ The repository is at **planning stage** — no real-data analysis has been run, 
 | #14 | Manuscript draft | S | #7 |
 | #19 | MDD project-level summary in project README | XS | #7 |
 
-## Series position
-
-This is **Paper 3** of the MDD subtyping series (3 papers). **It builds on Papers 1 and 2** (`mdd-subtyping-replication-framework`, `mdd-connectivity-subtypes`): the harmonization pipeline and subtype definitions are applied to the Phase II treatment-outcome data. This repo implements **no** new harmonization and **no** new subtype discovery; both are consumed as fixed inputs.
 
 ## What is included
 
